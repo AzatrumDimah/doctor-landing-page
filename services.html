@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Services — Kubri</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+
+/* ── Services grid ───────────────────────────────────────────────────────── */
+.projects-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.project-card[data-hidden="true"] { display: none; }
+
+/* ── Count label ─────────────────────────────────────────────────────────── */
+.projects-count {
+  font-size: 13px; color: var(--ink-2); margin-bottom: 32px;
+  font-weight: 600;
+}
+#projects-count-num { color: var(--accent-light); font-weight: 700; }
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) { .projects-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px)  { .projects-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<script>window.ARC_PAGE = 'projects';</script>
+
+<!-- Page Hero -->
+<div class="page-hero" id="hero-mount"></div>
+
+<!-- Projects -->
+<div class="section" style="padding-top: 0;">
+  <div class="container">
+    <div class="filter-chips" id="filter-chips"></div>
+    <p class="projects-count"><span id="projects-count-num">0</span> wellness programs</p>
+    <div class="projects-grid" id="projects-grid"></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script>
+(function () {
+  const { cfg, mount, hide, nl2br, img, isNonEmpty } = window.SITE;
+  const P = cfg.projects;
+
+  /* ── Hero ── */
+  mount('hero-mount', () => `
+    <span class="eyebrow">${P.eyebrow || ''}</span>
+    <h1>${P.heading || ''}</h1>
+    <p class="lede">${P.lede || ''}</p>
+  `);
+
+  if (!isNonEmpty(P.items)) {
+    hide('filter-chips');
+    hide('projects-count-num')?.parentElement?.remove();
+    hide('projects-grid');
+    return;
+  }
+
+  const items = P.items;
+
+  /* ── Render cards ── */
+  mount('projects-grid', () => items.map(p => `
+    <div class="project-card" data-category="${p.category || ''}" data-hidden="false">
+      <div class="project-card-img">${img(p.image, p.title)}</div>
+      <div class="project-card-body">
+        <div class="project-card-meta">
+          <span class="project-cat">${p.category || ''}</span>
+          <span class="project-year">${p.year || ''}</span>
+        </div>
+        <h3 class="project-title">${p.title || ''}</h3>
+        <p class="project-location">${p.location || ''}</p>
+        <p class="project-desc">${p.desc || ''}</p>
+      </div>
+    </div>
+  `).join(''));
+
+  /* ── Filter chips ── */
+  const categories = P.categories && P.categories.length ? P.categories : ['All'];
+  let active = 'All';
+
+  function updateCount() {
+    const visible = document.querySelectorAll('.project-card:not([data-hidden="true"])');
+    const el = document.getElementById('projects-count-num');
+    if (el) el.textContent = visible.length;
+  }
+
+  function filter(cat) {
+    active = cat;
+    document.querySelectorAll('.project-card').forEach(card => {
+      const match = cat === 'All' || card.dataset.category === cat;
+      card.dataset.hidden = match ? 'false' : 'true';
+    });
+    document.querySelectorAll('.chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.cat === cat);
+    });
+    updateCount();
+  }
+
+  const chipsEl = document.getElementById('filter-chips');
+  categories.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'chip' + (cat === 'All' ? ' active' : '');
+    btn.textContent = cat;
+    btn.dataset.cat = cat;
+    btn.addEventListener('click', () => filter(cat));
+    chipsEl.appendChild(btn);
+  });
+
+  updateCount();
+})();
+</script>
+</body>
+</html>

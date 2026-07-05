@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSR Gallery — Dr. Munira Vajihi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+
+/* Gallery grid */
+.gallery-grid {
+  columns: 2; column-gap: 24px;
+}
+.gallery-item {
+  break-inside: avoid; margin-bottom: 24px;
+  overflow: hidden; border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  background: var(--white);
+  padding: 12px;
+  transition: var(--transition);
+}
+.gallery-item img {
+  width: 100%; display: block; border-radius: calc(var(--radius) - 12px);
+  transition: transform 0.4s ease;
+}
+.gallery-item:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(15,23,42,0.05); border-color: var(--accent-light); }
+.gallery-item:hover img { transform: scale(1.02); }
+.gallery-caption {
+  font-size: 13px; color: var(--ink-2); font-weight: 600;
+  margin-top: 12px; padding: 0 4px; line-height: 1.5;
+}
+.gallery-empty {
+  text-align: center; padding: 80px 0;
+  color: var(--ink-2); font-size: 16px;
+}
+
+@media (max-width: 768px) { .gallery-grid { columns: 1; } }
+</style>
+</head>
+<body>
+<script>window.ARC_PAGE = 'gallery';</script>
+
+<!-- Page Hero -->
+<div class="page-hero" id="hero-mount"></div>
+
+<!-- Gallery -->
+<div class="section" style="padding-top: 0;">
+  <div class="container" id="gallery-container"></div>
+</div>
+
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script>
+(function () {
+  var S = window.SITE;
+  var cfg = S.cfg, mount = S.mount, img = S.img;
+  var G = cfg.gallery || [];
+  var B = cfg.brand;
+
+  document.title = 'CSR Gallery — ' + (B.name || 'Clinic');
+
+  mount('hero-mount', function () {
+    return '<span class="eyebrow">CSR Gallery</span>' +
+           '<h1>Community Outreach</h1>' +
+           '<p class="lede">Explore our community initiatives, educational seminars, and cancer awareness workshops dedicated to improving public health.</p>';
+  });
+
+  var container = document.getElementById('gallery-container');
+  if (!container) return;
+
+  if (!G.length) {
+    container.innerHTML = '<div class="gallery-empty"><p>Gallery images will appear here once added to config.js.</p></div>';
+    return;
+  }
+
+  container.innerHTML = '<div class="gallery-grid" id="gallery-grid"></div>';
+  mount('gallery-grid', function () {
+    return G.map(function (item) {
+      var mediaHtml = item.isVideo 
+        ? '<video src="' + item.src + '" controls style="width: 100%; border-radius: calc(var(--radius) - 12px); display: block;"></video>'
+        : img(item.src || '', item.alt || item.caption || B.name);
+        
+      return '<div class="gallery-item">' +
+        mediaHtml +
+        (item.caption ? '<p class="gallery-caption">' + item.caption + '</p>' : '') +
+        '</div>';
+    }).join('');
+  });
+})();
+</script>
+</body>
+</html>

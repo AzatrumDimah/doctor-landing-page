@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Activities — Kubri</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ── Page hero ───────────────────────────────────────────────────────────── */
+.activities-hero { background: var(--bg-dark); padding: 180px var(--gutter) 100px; }
+.activities-hero-inner { max-width: var(--max); margin: 0 auto; }
+.activities-hero .eyebrow { color: var(--accent-light); }
+.activities-hero h1 {
+  font-size: clamp(52px, 7vw, 96px); font-weight: 800;
+  letter-spacing: -0.03em; color: var(--white);
+  margin: 16px 0 24px; max-width: 860px; line-height: 1.0;
+}
+.activities-hero .lede {
+  font-size: 18px; color: rgba(255,255,255,0.6); max-width: 640px; line-height: 1.7;
+}
+
+/* ── Content section ─────────────────────────────────────────────────────── */
+.activity-grid {
+  display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 72px; align-items: start;
+}
+.activity-text p {
+  font-size: 16px; color: var(--ink-2); line-height: 1.85; margin-bottom: 22px;
+}
+.activity-text p:last-child { margin-bottom: 0; }
+.activity-media {
+  display: flex; flex-direction: column; gap: 24px;
+}
+.activity-media img, .activity-media video {
+  width: 100%; border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(15,23,42,0.06);
+}
+
+@media (max-width: 900px) {
+  .activity-grid { grid-template-columns: 1fr; gap: 48px; }
+  .activities-hero { padding: 130px var(--gutter) 72px; }
+}
+</style>
+</head>
+<body>
+<script>window.ARC_PAGE = 'activities';</script>
+
+<!-- Page Hero -->
+<section class="activities-hero">
+  <div class="activities-hero-inner" id="hero-mount"></div>
+</section>
+
+<!-- Content -->
+<div class="section">
+  <div class="container">
+    <div class="activity-grid" id="activity-mount"></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script>
+(function () {
+  const { mount, img } = window.SITE;
+
+  /* ── Hero ── */
+  mount('hero-mount', () => `
+    <span class="eyebrow">Community Outreach</span>
+    <h1>Cancer Awareness Workshop</h1>
+    <p class="lede">Empowering communities through education, early detection, and preventative healthcare guidance. Kubri is committed to spreading awareness and reducing health disparities.</p>
+  `);
+
+  /* ── Story ── */
+  mount('activity-mount', () => `
+    <div class="activity-text">
+      <h2 class="section-title" style="margin-bottom: 24px;">Our Mission in Action</h2>
+      <p>As part of Kubri's ongoing commitment to community health and education, Dr. Munira Vajihi regularly conducts educational seminars and workshops focusing on cancer awareness, preventive health, nutrition, and healthy living.</p>
+      <p>Our recent Breast Cancer Awareness Seminars have been instrumental in organizing community-based screening initiatives. We believe that early detection is critical, and we actively promote it through grassroots education and widespread outreach.</p>
+      <p>We work passionately to reduce health disparities by addressing social determinants of health and improving healthcare access for multicultural communities. Our workshops not only encourage regular screenings but also educate attendees on healthy habits, the importance of vaccinations, and preventative lifestyle choices that form the foundation of long-term health.</p>
+      <a href="gallery.html" class="btn btn-dark" style="margin-top: 24px;">View Full Event Gallery &rarr;</a>
+    </div>
+    <div class="activity-media">
+      <video src="images/gallery/csr-video.mp4" controls autoplay muted loop></video>
+      <img src="images/gallery/enhanced-csr-4.png" alt="Cancer Awareness Workshop">
+    </div>
+  `);
+
+})();
+</script>
+</body>
+</html>

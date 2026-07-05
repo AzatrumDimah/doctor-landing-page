@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kubri — Functional Nutrition & Lifestyle Medicine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Premium health and wellness services by Dr. Sarah Mitchell, MD. Personalized medicine, longevity coaching, and executive health assessments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+
+/* ── Hero ────────────────────────────────────────────────────────────────── */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.hero-bg { position: absolute; inset: 0; }
+.hero-bg img,
+.hero-bg .img-placeholder { border-radius: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(11, 19, 41, 0.9) 0%, rgba(11, 19, 41, 0.45) 45%, rgba(11, 19, 41, 0.15) 100%);
+  z-index: 2;
+}
+.hero-body {
+  position: relative; z-index: 3;
+  flex: 1; display: flex; align-items: flex-end;
+  padding-bottom: 90px; padding-top: 150px;
+}
+.hero-body-inner { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); width: 100%; }
+.hero-eyebrow-row { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+.hero-eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-light); flex-shrink: 0; }
+.hero-eyebrow-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.22em; color: rgba(255,255,255,0.7);
+}
+.hero-headline {
+  font-size: clamp(52px, 7vw, 92px); color: #ffffff;
+  letter-spacing: -0.025em; line-height: 1.0;
+  margin-bottom: 24px; max-width: 860px;
+}
+.hero-lede {
+  font-size: 18px; color: rgba(255,255,255,0.75);
+  max-width: 540px; line-height: 1.7; margin-bottom: 40px;
+}
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+
+/* ── Featured Programs ────────────────────────────────────────────────────── */
+.featured-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 48px; gap: 20px;
+}
+.projects-grid-3 {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+
+/* ── Services ────────────────────────────────────────────────────────────── */
+.services-wrap { background: var(--bg-dark); }
+.services-inner {
+  max-width: var(--max); margin: 0 auto; padding: 100px var(--gutter);
+}
+.services-inner .eyebrow { color: var(--accent-light); }
+.services-inner .section-title { color: var(--white); margin-bottom: 52px; }
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: rgba(255,255,255,0.06); border-radius: 20px; overflow: hidden;
+}
+.service-item {
+  background: var(--bg-dark); padding: 40px 32px;
+  transition: var(--transition);
+}
+.service-item:hover { background: rgba(255,255,255,0.03); }
+.service-icon { font-size: 28px; margin-bottom: 20px; display: block; }
+.service-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 19px; font-weight: 700; color: var(--white); margin-bottom: 12px;
+}
+.service-desc { font-size: 14.5px; color: rgba(255,255,255,0.55); line-height: 1.75; }
+
+/* ── Stats ───────────────────────────────────────────────────────────────── */
+.stats-wrap { background: var(--bg-card); }
+.stats-inner {
+  max-width: var(--max); margin: 0 auto; padding: 80px var(--gutter);
+  display: flex; gap: 0; align-items: center;
+}
+.stats-label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px; font-weight: 700; color: var(--ink);
+  min-width: 220px; padding-right: 60px;
+  border-right: 1px solid var(--rule);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  flex: 1; padding-left: 60px;
+}
+.stat-item { padding: 0 20px; }
+.stat-item:not(:last-child) { border-right: 1px solid var(--rule); }
+.stat-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 46px; font-weight: 900; letter-spacing: -0.03em;
+  color: var(--accent); line-height: 1; margin-bottom: 8px;
+}
+.stat-label { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+
+/* ── About teaser ────────────────────────────────────────────────────────── */
+.about-teaser-inner {
+  max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter);
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; align-items: center;
+}
+.about-teaser-heading {
+  font-size: clamp(36px, 4vw, 56px); font-weight: 800;
+  letter-spacing: -0.025em; margin-bottom: 24px; color: var(--ink);
+}
+.about-teaser-text { font-size: 16px; color: var(--ink-2); line-height: 1.8; margin-bottom: 36px; }
+.about-teaser-img {
+  aspect-ratio: 1/1; border-radius: var(--radius); overflow: hidden; background: var(--bg-card);
+  box-shadow: 0 24px 60px rgba(15,23,42,0.06);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .projects-grid-3 { grid-template-columns: 1fr 1fr; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .stats-inner { flex-direction: column; gap: 36px; }
+  .stats-label { border-right: none; border-bottom: 1px solid var(--rule); padding: 0 0 24px; min-width: auto; text-align: center; }
+  .stats-grid { padding-left: 0; width: 100%; }
+  .about-teaser-inner { grid-template-columns: 1fr; gap: 48px; }
+}
+@media (max-width: 768px) {
+  .projects-grid-3 { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .stat-item { border-right: none !important; }
+  .hero-headline { font-size: clamp(40px, 10vw, 70px); }
+  .hero-lede { font-size: 16px; }
+  .featured-head { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+<script>window.ARC_PAGE = 'home';</script>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg" id="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-body">
+    <div class="hero-body-inner">
+      <div class="hero-eyebrow-row" id="hero-eyebrow"></div>
+      <h1 class="hero-headline" id="hero-headline"></h1>
+      <p class="hero-lede" id="hero-lede"></p>
+      <div class="hero-ctas" id="hero-ctas"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker-strip" id="ticker-strip"></div>
+
+<!-- Featured Programs -->
+<div class="section">
+  <div class="container">
+    <div class="featured-head" id="featured-head"></div>
+    <div class="projects-grid-3" id="featured-grid"></div>
+  </div>
+</div>
+
+<!-- Services -->
+<section class="services-wrap">
+  <div class="services-inner">
+    <div id="services-head"></div>
+    <div class="services-grid" id="services-grid"></div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-wrap section">
+  <div class="testimonials-inner">
+    <span class="eyebrow">Testimonials</span>
+    <h2 class="section-title">What Our Patients Say</h2>
+    <div class="testimonials-grid" id="testimonials-grid"></div>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="stats-wrap section" id="stats-section">
+  <div class="stats-inner" id="stats-inner"></div>
+</div>
+
+<!-- About Teaser -->
+<div class="section">
+  <div class="about-teaser-inner" id="about-teaser"></div>
+</div>
+
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script>
+(function () {
+  const { cfg, mount, hide, nl2br, img, isNonEmpty } = window.SITE;
+  const H = cfg.home;
+  const B = cfg.brand;
+
+  /* ── Hero Carousel ── */
+  const slides = cfg.images.heroCarousel || [];
+  if (slides.length) {
+    mount('hero-bg', () => `
+      <div class="hero-carousel">
+        ${slides.map((s, i) => `
+          <div class="carousel-slide${i === 0 ? ' active' : ''}" style="background-image: url('${s.src}'); background-size: cover; background-position: center; width: 100%; height: 100%;"></div>
+        `).join('')}
+      </div>
+      <div class="carousel-dots">
+        ${slides.map((_, i) => `
+          <button class="carousel-dot${i === 0 ? ' active' : ''}" data-index="${i}"></button>
+        `).join('')}
+      </div>
+    `);
+
+    let currentIndex = 0;
+    const slideEls = document.querySelectorAll('.carousel-slide');
+    const dotEls = document.querySelectorAll('.carousel-dot');
+
+    function showSlide(index) {
+      slideEls.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === index);
+      });
+      dotEls.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === index);
+      });
+      currentIndex = index;
+    }
+
+    dotEls.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const index = parseInt(dot.dataset.index);
+        showSlide(index);
+        resetAutoplay();
+      });
+    });
+
+    let autoplay = setInterval(() => {
+      let nextIndex = (currentIndex + 1) % slides.length;
+      showSlide(nextIndex);
+    }, 5000);
+
+    function resetAutoplay() {
+      clearInterval(autoplay);
+      autoplay = setInterval(() => {
+        let nextIndex = (currentIndex + 1) % slides.length;
+        showSlide(nextIndex);
+      }, 5000);
+    }
+  } else {
+    mount('hero-bg', () => img(cfg.images.doctorPortrait || '', B.name));
+  }
+
+  (function() {
+    var ey = document.getElementById('hero-eyebrow');
+    if (ey) ey.innerHTML = '<span class="hero-eyebrow-dot"></span><span class="hero-eyebrow-label">' + (H.heroEyebrow || '') + '</span>';
+    var hl = document.getElementById('hero-headline');
+    if (hl) hl.innerHTML = nl2br((H.heroHeadlineLight || '') + (H.heroHeadlineBold ? '\n' + H.heroHeadlineBold : ''));
+    var ld = document.getElementById('hero-lede');
+    if (ld) ld.textContent = H.heroLede || '';
+  })();
+
+  mount('hero-ctas', () => `
+    <a href="contact.html" class="btn btn-primary">${cfg.home.heroCta}</a>
+  `);
+
+  /* ── Ticker ── */
+  if (isNonEmpty(H.ticker)) {
+    const doubled = [...H.ticker, ...H.ticker];
+    document.getElementById('ticker-strip').innerHTML = `
+      <div class="ticker-track">
+        ${doubled.map(t => `<span class="ticker-item">${t}</span>`).join('')}
+      </div>`;
+  } else {
+    hide('ticker-strip');
+  }
+
+  /* ── Featured Projects (Core Programs) ── */
+  const allProjects = cfg.projects?.items || [];
+  const featuredIds = H.featuredProjectIds || [];
+  const featured = featuredIds.length
+    ? featuredIds.map(id => allProjects.find(p => p.id === id)).filter(Boolean)
+    : allProjects.slice(0, 3);
+
+  if (featured.length) {
+    mount('featured-head', () => `
+      <div>
+        <span class="eyebrow">${H.featuredProjectsEyebrow || ''}</span>
+        <h2 class="section-title">${H.featuredProjectsHeading || ''}</h2>
+      </div>
+      <a href="services.html" class="btn btn-ghost">View All Programs</a>
+    `);
+    mount('featured-grid', () => featured.map(p => `
+      <div class="project-card">
+        <div class="project-card-img">${img(p.image, p.title)}</div>
+        <div class="project-card-body">
+          <div class="project-card-meta">
+            <span class="project-cat">${p.category || ''}</span>
+            <span class="project-year">${p.year || ''}</span>
+          </div>
+          <h3 class="project-title">${p.title || ''}</h3>
+          <p class="project-location">${p.location || ''}</p>
+          <p class="project-desc">${p.desc || ''}</p>
+        </div>
+      </div>
+    `).join(''));
+  } else {
+    hide('featured-head');
+    hide('featured-grid');
+  }
+
+  /* ── Services ── */
+  if (isNonEmpty(H.services)) {
+    document.getElementById('services-head').innerHTML = `
+      <span class="eyebrow">Care Specialties</span>
+      <h2 class="section-title">${H.servicesHeading || ''}</h2>`;
+    mount('services-grid', () => H.services.map(s => `
+      <div class="service-item">
+        <span class="service-icon">${s.icon || ''}</span>
+        <div class="service-title">${s.title || ''}</div>
+        <p class="service-desc">${s.desc || ''}</p>
+      </div>
+    `).join(''));
+  } else {
+    document.querySelector('.services-wrap')?.remove();
+  }
+
+  /* ── Testimonials ── */
+  if (isNonEmpty(H.testimonials)) {
+    mount('testimonials-grid', () => H.testimonials.map(t => `
+      <div class="testimonial-card">
+        <div>
+          <div class="testimonial-stars">${'★'.repeat(t.rating)}</div>
+          <p class="testimonial-text">"${t.text}"</p>
+        </div>
+        <div class="testimonial-author">
+          <span class="testimonial-name">${t.name}</span>
+          <span class="testimonial-date">${t.date || ''}</span>
+        </div>
+      </div>
+    `).join(''));
+  } else {
+    document.querySelector('.testimonials-wrap')?.remove();
+  }
+
+  /* ── Stats ── */
+  if (isNonEmpty(H.stats)) {
+    mount('stats-inner', () => `
+      <p class="stats-label">${H.statsHeading || ''}</p>
+      <div class="stats-grid">
+        ${H.stats.map(s => `
+          <div class="stat-item">
+            <div class="stat-value">${s.value || ''}</div>
+            <div class="stat-label">${s.label || ''}</div>
+          </div>
+        `).join('')}
+      </div>
+    `);
+  } else {
+    hide('stats-section');
+  }
+
+  /* ── About Teaser ── */
+  const AT = H.aboutTeaser;
+  if (AT && isNonEmpty(AT.heading)) {
+    mount('about-teaser', () => `
+      <div class="about-teaser-text-col">
+        ${AT.eyebrow ? `<span class="eyebrow">${AT.eyebrow || ''}</span>` : ''}
+        <h2 class="about-teaser-heading">${nl2br(AT.heading)}</h2>
+        <p class="about-teaser-text">${AT.paragraph || ''}</p>
+        ${AT.ctaLabel ? `<a href="${AT.ctaHref || ''}" class="btn btn-dark">${AT.ctaLabel || ''} &rarr;</a>` : ''}
+      </div>
+      <div class="about-teaser-img">${img(cfg.images.doctorPortrait, 'Dr. Sarah Mitchell')}</div>
+    `);
+  } else {
+    hide('about-teaser');
+  }
+})();
+</script>
+</body>
+</html>
