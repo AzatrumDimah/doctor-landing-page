@@ -31,7 +31,8 @@ window.SITE_CONFIG = {
     legalName:        "Kubri Wellness",
     foundedYear:      2024,
     location:         "Online Consultations Available Globally",
-    phone:            "",
+    phone:            "+1 (214) 463-0852",
+    whatsapp:         "12144630852", /* digits only — used for wa.me links */
     email:            "hello@kubriwellness.com",
     shortDescription: "Founded by Dr. Munira Vajihi to help individuals achieve lasting wellness through evidence-based lifestyle medicine.",
   },
@@ -44,10 +45,10 @@ window.SITE_CONFIG = {
 
   /* ---------- Home Page ---------- */
   home: {
-    heroEyebrow:        "Functional Nutrition & Lifestyle Medicine",
-    heroHeadlineLight:  "A Bridge Between",
-    heroHeadlineBold:   "Medical Science &\nHealing Nutrition",
-    heroLede:           "Experience whole-person care. Evidence-based consultations to truly address the root causes of chronic diseases and promote lifelong vitality.",
+    heroEyebrow:        "Online Clinic · Care · Connect · Heal",
+    heroHeadlineLight:  "A Bridge between",
+    heroHeadlineBold:   "Medicine and Nutrition\nto heal",
+    heroLede:           "",
     heroCta:            "Book Online Consultation",
 
     ticker: [
@@ -87,7 +88,7 @@ window.SITE_CONFIG = {
     aboutTeaser: {
       eyebrow:   "Meet The Founder",
       heading:   "Care that addresses\nthe root cause.",
-      paragraph: "Dr. Munira Vajihi is a physician, healthcare executive, Board-Certified Alternative Medicine Consultant, and functional nutrition practitioner dedicated to helping individuals achieve lasting wellness.",
+      paragraph: "Dr. Munira Vajihi is a physician, healthcare executive, American Board-Certified Alternative Medicine Consultant, Culinary Medicine Specialist, and functional nutrition practitioner dedicated to helping individuals achieve lasting wellness.",
       ctaLabel:  "Read Her Biography",
       ctaHref:   "about.html",
     }
@@ -98,7 +99,7 @@ window.SITE_CONFIG = {
     eyebrow:      "About Dr. Munira Vajihi",
     headline:     "Bridging Clinical Science\n& Alternative Wellness.",
     lede:         "Empowering individuals to prevent and manage chronic disease through functional nutrition, culinary medicine, and personalized care.",
-    bioParagraph1: "Dr. Munira Vajihi is a physician, healthcare executive, Board-Certified Alternative Medicine Consultant, and functional nutrition practitioner dedicated to helping individuals achieve lasting wellness through evidence-based lifestyle medicine. With more than two decades of experience across emergency medicine, women’s health, healthcare administration, telemedicine, and integrative health, she brings a unique perspective that bridges conventional medicine with nutrition and lifestyle interventions.",
+    bioParagraph1: "Dr. Munira Vajihi is a physician, healthcare executive, American Board-Certified Alternative Medicine Consultant, Culinary Medicine Specialist, and functional nutrition practitioner dedicated to helping individuals achieve lasting wellness through evidence-based lifestyle medicine. With more than two decades of experience across emergency medicine, women’s health, healthcare administration, telemedicine, and integrative health, she brings a unique perspective that bridges conventional medicine with nutrition and lifestyle interventions.",
     bioParagraph2: "Dr. Vajihi earned her MBBS and Fellowship in Obstetrics and Gynecology, and later completed a Master’s degree in Health Administration and Gerontology from the University of Phoenix. Throughout her career, she has served in diverse clinical and leadership roles across Saudi Arabia, India, and the United States, leading innovative telemedicine initiatives.",
     
     valuesHeading: "Our Practice Philosophy",
@@ -110,13 +111,14 @@ window.SITE_CONFIG = {
 
     teamHeading: "Founder & Practitioner",
     team: [
-      { name: "Dr. Munira Vajihi", role: "MBBS, Fellowship in ObGyn, MHA", bio: "Founder of Kubri. Board-Certified Alternative Medicine Consultant and functional nutrition practitioner dedicated to lasting wellness." }
+      { name: "Dr. Munira Vajihi", role: "MBBS, Fellowship in ObGyn, MHA", bio: "Founder of Kubri. American Board-Certified Alternative Medicine Consultant, Culinary Medicine Specialist, and functional nutrition practitioner dedicated to lasting wellness." }
     ],
 
     affiliations: [
       { name: "MBBS & Fellowship in ObGyn", logoText: "MD" },
       { name: "MHA & Gerontology, University of Phoenix", logoText: "MHA" },
-      { name: "Board-Certified Alternative Medicine Consultant", logoText: "BC" },
+      { name: "American Board-Certified Alternative Medicine Consultant", logoText: "ABC" },
+      { name: "Culinary Medicine Specialist", logoText: "CMS" },
       { name: "National Society of Leadership and Success", logoText: "NSLS" }
     ]
   },
@@ -134,7 +136,7 @@ window.SITE_CONFIG = {
         year: "Root Cause Focus",
         title: "Chronic Illness Management",
         location: "Online Consultation",
-        desc: "Evidence-based consultations to truly address the root causes of chronic diseases. As a board certified Alternative medicine consultant and an Allopathic Physician, I am able to make a meaningful, lasting difference in patients lives.",
+        desc: "Evidence-based consultations to truly address the root causes of chronic diseases. As an American Board-Certified Alternative Medicine Consultant and an Allopathic Physician, I am able to make a meaningful, lasting difference in patients lives.",
         image: "images/chronic-illness.png"
       },
       {

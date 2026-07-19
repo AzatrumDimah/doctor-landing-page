@@ -102,7 +102,7 @@
   </div>
 </div>
 
-<script src="config.js"></script>
+<script src="config.js?v=1.1"></script>
 <script src="shared.js"></script>
 <script>
 (function () {
@@ -135,7 +135,8 @@
   /* ── Direct strip ── */
   mount('direct-strip', () => `
     ${B.email ? `<div class="direct-item"><div class="direct-label">General Appointments</div><div class="direct-val"><a href="mailto:${B.email || ''}">${B.email || ''}</a></div></div>` : ''}
-    ${B.phone ? `<div class="direct-item"><div class="direct-label">Contact Desk</div><div class="direct-val"><a href="tel:${B.phone.replace(/\s/g,'')}">${B.phone || ''}</a></div></div>` : ''}
+    ${B.phone ? `<div class="direct-item"><div class="direct-label">Contact Desk</div><div class="direct-val"><a href="tel:${B.phone.replace(/[^+\d]/g,'')}">${B.phone || ''}</a></div></div>` : ''}
+    ${B.whatsapp ? `<div class="direct-item"><div class="direct-label">WhatsApp</div><div class="direct-val"><a href="https://wa.me/${B.whatsapp}" target="_blank" rel="noopener">Get in Touch &rarr;</a></div></div>` : ''}
     ${B.location ? `<div class="direct-item"><div class="direct-label">Global Presence</div><div class="direct-val">${B.location || ''}</div></div>` : ''}
   `);
 
