@@ -1,5 +1,5 @@
 /* ============================================================
-   PREMIUM DOCTOR PORTAL CONFIG — Dr. Sarah Mitchell, MD
+   PREMIUM DOCTOR PORTAL CONFIG — Kubri / Dr. Munira Vajihi
    Edit the fields below to update your medical practice site.
    ============================================================ */
 
@@ -164,7 +164,9 @@ window.SITE_CONFIG = {
         title: "Food as Medicine",
         location: "Online Consultation",
         desc: "Strategies to integrate food as medicine principles in everyday living by assisting in chronic disease remission, reducing cost and medication reliance. Download our white paper below.",
-        image: "images/food-medicine.png"
+        image: "images/food-medicine.png",
+        file: "Kubri_Functional_Culinary_Medicine_White_Paper.pdf",
+        fileLabel: "Download White Paper (PDF)"
       }
     ]
   },

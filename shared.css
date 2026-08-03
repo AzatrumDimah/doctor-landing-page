@@ -224,6 +224,11 @@ p { overflow-wrap: break-word; }
 .project-desc {
   font-size: 15.5px; color: var(--ink-2); line-height: 1.7; margin: 0;
 }
+.project-file-btn {
+  margin-top: 20px;
+  padding: 12px 24px;
+  font-size: 12px;
+}
 
 /* ── Page hero ───────────────────────────────────────────────────────────── */
 .page-hero {
