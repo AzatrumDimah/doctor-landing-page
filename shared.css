@@ -322,7 +322,7 @@ p { overflow-wrap: break-word; }
   letter-spacing: 0.18em; color: rgba(255,255,255,0.35); margin-bottom: 20px;
 }
 .footer-nav { display: flex; flex-direction: column; gap: 14px; }
-.footer-nav a {
+.footer-nav a, .footer-nav span {
   font-size: 14px; color: rgba(255,255,255,0.6); transition: var(--transition);
 }
 .footer-nav a:hover { color: var(--white); }

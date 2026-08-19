@@ -125,7 +125,7 @@
         <div class="office-city">${o.city || ''}</div>
         <p class="office-address">${nl2br(o.address)}</p>
         ${o.phone ? `<a href="tel:${o.phone.replace(/\s/g,'')}" class="office-link"><span class="office-link-icon">📞</span> ${o.phone || ''}</a>` : ''}
-        ${o.email ? `<a href="mailto:${o.email || ''}" class="office-link"><span class="office-link-icon">✉</span> ${o.email || ''}</a>` : ''}
+        ${o.email ? `<span class="office-link"><span class="office-link-icon">✉</span> ${o.email || ''}</span>` : ''}
       </div>
     `).join(''));
   } else {
@@ -134,7 +134,7 @@
 
   /* ── Direct strip ── */
   mount('direct-strip', () => `
-    ${B.email ? `<div class="direct-item"><div class="direct-label">General Appointments</div><div class="direct-val"><a href="mailto:${B.email || ''}">${B.email || ''}</a></div></div>` : ''}
+    ${B.email ? `<div class="direct-item"><div class="direct-label">General Appointments</div><div class="direct-val">${B.email || ''}</div></div>` : ''}
     ${B.phone ? `<div class="direct-item"><div class="direct-label">Contact Desk</div><div class="direct-val"><a href="tel:${B.phone.replace(/[^+\d]/g,'')}">${B.phone || ''}</a></div></div>` : ''}
     ${B.whatsapp ? `<div class="direct-item"><div class="direct-label">WhatsApp</div><div class="direct-val"><a href="https://wa.me/${B.whatsapp}" target="_blank" rel="noopener">Get in Touch &rarr;</a></div></div>` : ''}
     ${B.location ? `<div class="direct-item"><div class="direct-label">Global Presence</div><div class="direct-val">${B.location || ''}</div></div>` : ''}

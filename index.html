@@ -302,7 +302,7 @@
         <div class="hero-contact-info">
           ${B.phone ? `<a href="tel:${B.phone.replace(/[^+\d]/g,'')}" class="hero-contact-link"><span class="hero-contact-icon">📞</span> ${B.phone}</a>` : ''}
           ${B.phone && B.email ? `<span class="hero-contact-separator">|</span>` : ''}
-          ${B.email ? `<a href="mailto:${B.email}" class="hero-contact-link"><span class="hero-contact-icon">✉</span> ${B.email}</a>` : ''}
+          ${B.email ? `<span class="hero-contact-link"><span class="hero-contact-icon">✉</span> ${B.email}</span>` : ''}
         </div>
       `;
     }

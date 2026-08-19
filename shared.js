@@ -70,7 +70,7 @@
         <p class="footer-col-title">Connect</p>
         <nav class="footer-nav">
           ${socialLinks.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join('')}
-          ${cfg.brand.email ? `<a href="mailto:${cfg.brand.email}">${cfg.brand.email}</a>` : ''}
+          ${cfg.brand.email ? `<span>${cfg.brand.email}</span>` : ''}
           ${cfg.brand.phone ? `<a href="tel:${cfg.brand.phone.replace(/[^+\d]/g,'')}">${cfg.brand.phone}</a>` : ''}
           ${cfg.brand.whatsapp ? `<a href="https://wa.me/${cfg.brand.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
         </nav>

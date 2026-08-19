@@ -33,7 +33,7 @@ window.SITE_CONFIG = {
     location:         "Online Consultations Available Globally",
     phone:            "+1 (214) 463-0852",
     whatsapp:         "12144630852", /* digits only — used for wa.me links */
-    email:            "hello@kubriwellness.com",
+    email:            "kubriclinic@gmail.com",
     shortDescription: "Founded by Dr. Munira Vajihi to help individuals achieve lasting wellness through evidence-based lifestyle medicine.",
   },
 
